@@ -237,10 +237,10 @@ const B={
 const mk=(b,i,n,h,c,s,t,u,d)=>({id:b+"-"+i,b,n,h,c,s,t,u,d});
 const mkw=(b,i,n,h,s,t,u,d,ws)=>{const p=mk(b,i,n,h,[ws[0][1],ws[0][2],ws[0][3]],s,t,u,d);p.w=ws.map(x=>({n:x[0],c:[x[1],x[2],x[3]]}));return p};
 const P=[
- mk("mills",1,"Flame 2.0 Pink",549000,["#f472b6","#fff","#fdf2f8"],[39,44],"Baru","Upper sintetis motif api","Warna pink bermotif api yang mencolok, dengan sol datar untuk lantai indoor."),
- mk("mills",2,"Camo Lavender",479000,["#ddd6fe","#ec4899","#fff"],[39,44],"","Upper motif kamuflase","Corak kamuflase lavender dengan aksen pink neon dan sol non-marking."),
- mk("mills",3,"Court White Black",599000,["#f8fafc","#111827","#d6a35c"],[39,44],"Terlaris","Upper bertekstur","Putih dengan aksen hitam dan sol gum, tampil bersih dan kuat di lantai indoor."),
- mk("mills",4,"Run Beige",429000,["#e7d8bf","#a8957a","#f1e7d4"],[38,43],"","Upper mesh ringan","Sepatu santai warna krem yang ringan untuk aktivitas harian."),
+ mk("mills",1,"Flame 2.0 Pink",549000,["#f472b6","#fff","#fdf2f8"],[38,44],"Baru","Upper sintetis motif api","Warna pink bermotif api yang mencolok, dengan sol datar untuk lantai indoor."),
+ mk("mills",2,"Camo Lavender",479000,["#ddd6fe","#ec4899","#fff"],[38,44],"","Upper motif kamuflase","Corak kamuflase lavender dengan aksen pink neon dan sol non-marking."),
+ mk("mills",3,"Court White Black",599000,["#f8fafc","#111827","#d6a35c"],[38,44],"Terlaris","Upper bertekstur","Putih dengan aksen hitam dan sol gum, tampil bersih dan kuat di lantai indoor."),
+ mk("mills",4,"Run Beige",429000,["#e7d8bf","#a8957a","#f1e7d4"],[38,38],"","Upper mesh ringan","Sepatu santai warna krem yang ringan untuk aktivitas harian."),
  mk("ortuseight",1,"Catalyst",639000,["#e0f2fe","#ec4899","#fff"],[39,44],"Terlaris","Upper bermotif warna-warni","Corak cerah dengan aksen biru dan pink, sol datar untuk lantai indoor."),
  mk("ortuseight",2,"Pink Blue",549000,["#fff","#38bdf8","#ec4899"],[39,44],"","Upper motif garis","Motif garis biru dan pink pada upper putih dengan sol pink yang mencolok."),
  mk("ortuseight",3,"Aqua Pink",519000,["#fff","#22d3ee","#ec4899"],[39,44],"Baru","Upper motif aqua","Perpaduan aqua dan pink dengan logo besar di sisi sepatu."),
@@ -253,8 +253,8 @@ const P=[
  mk("nike",2,"Mercurial Superfly Club",1099000,["#fff","#38bdf8","#38bdf8"],[39,44],"Terlaris","Upper dengan kerah tinggi","Kerah tinggi yang membungkus pergelangan kaki dengan sol biru terang."),
  mk("nike",3,"Mercurial Superfly Academy",1399000,["#bae6fd","#0284c7","#0284c7"],[39,44],"Baru","Upper rajut kerah tinggi","Biru muda dengan kerah tinggi dan aksen biru tua yang tegas."),
  mk("nike",4,"Tiempo Legend Academy",949000,["#1d4ed8","#fff","#fff"],[39,44],"","Upper sintetis lembut","Biru royal dengan centang putih, nyaman untuk sentuhan bola dan umpan."),
- mk("mills",8,"Camo Pink Blue",489000,["#ec4899","#2563eb","#bfdbfe"],[39,44],"Baru","Upper motif cipratan","Motif cipratan pink dan biru yang mencolok dengan sol putih kebiruan non-marking."),
- mk("mills",9,"Night Navy",549000,["#4b4a6b","#111827","#4b4a6b"],[39,44],"","Upper sintetis aksen hitam","Nuansa navy gelap yang kalem dengan sol karet berpola untuk cengkeraman di lantai indoor."),
+ mk("mills",8,"Camo Pink Blue",489000,["#ec4899","#2563eb","#bfdbfe"],[38,44],"Baru","Upper motif cipratan","Motif cipratan pink dan biru yang mencolok dengan sol putih kebiruan non-marking."),
+ mk("mills",9,"Night Navy",549000,["#4b4a6b","#111827","#4b4a6b"],[38,44],"","Upper sintetis aksen hitam","Nuansa navy gelap yang kalem dengan sol karet berpola untuk cengkeraman di lantai indoor."),
  mk("ortuseight",8,"White Orange",659000,["#fff","#f59e0b","#ea580c"],[39,44],"Baru","Upper kulit sintetis dan suede","Putih dengan aksen oranye kuning dan sol bermotif marmer yang unik."),
  mk("ortuseight",9,"White Aqua",649000,["#fff","#22d3ee","#fb7185"],[39,44],"","Upper kulit sintetis","Putih bersih dengan aksen aqua dan sol marmer berwarna cerah."),
  mk("lightspeed",8,"White Navy Red",489000,["#fff","#1e3a8a","#e5e7eb"],[39,44],"","Upper motif garis cepat","Putih dengan garis cepat navy dan merah yang tampil tajam dan lincah."),
@@ -326,7 +326,7 @@ function produk(id){
  let uk=0,q=1;const cs={k:"p0",n:p.w?p.w[0].n:""};
  app.innerHTML=`<p style="color:var(--mut);margin-bottom:16px;font-size:14px"><a href="#/">Beranda</a> / <a href="#/${p.b}">${B[p.b].n}</a> / ${p.n}</p>
  <div class="det"><div class="glow" id="gl">${pic(p)}</div><div><div class="br">${B[p.b].n}</div><h1>${p.n.toUpperCase()}</h1><div class="pr">${rp(p.h)}</div><p style="color:var(--mut)">${p.d}</p>
- <ul style="margin:10px 0 14px 20px;color:var(--mut);font-size:14px"><li>${p.u}</li><li>${p.k||"Sol karet datar anti slip untuk lantai indoor"}</li><li>Ukuran tersedia ${p.s[0]}–${p.s[1]}</li></ul>
+ <ul style="margin:10px 0 14px 20px;color:var(--mut);font-size:14px"><li>${p.u}</li><li>${p.k||"Sol karet datar anti slip untuk lantai indoor"}</li><li>Ukuran tersedia ${p.s[0]==p.s[1]?"hanya "+p.s[0]:p.s[0]+"–"+p.s[1]}</li></ul>
  <b style="font-size:14px">Pilih ukuran</b><div class="szs" id="szs">${range(p).map(u=>`<button class="sz" data-u="${u}">${u}</button>`).join("")}</div>
  ${p.w?colorUI(p):""}
  <div class="qty"><button class="bt" id="m" aria-label="Kurangi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="q">1</b><button class="bt" id="pl" aria-label="Tambah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
